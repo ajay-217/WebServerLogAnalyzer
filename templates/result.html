@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Web Server Log Dashboard</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Dark Mode Toggle -->
+    <div class="toggle">
+        <button onclick="toggleDarkMode()">🌙 / ☀️</button>
+    </div>
+
+    <h1>📊 Live Web Server Log Dashboard</h1>
+    <p style="text-align:center;color:gray">
+        🔄 Data auto-refreshes every 5 seconds
+    </p>
+
+    <!-- Charts Row -->
+    <div class="chart-row">
+
+        <!-- Status Codes -->
+        <div class="card chart-box">
+            <h2>HTTP Status Codes</h2>
+            <p>Distribution of server responses</p>
+            <canvas id="statusChart"></canvas>
+        </div>
+
+        <!-- Top IPs -->
+        <div class="card chart-box">
+            <h2>Top Client IPs</h2>
+            <p>IPs generating highest traffic</p>
+            <canvas id="ipChart"></canvas>
+        </div>
+
+        <!-- Endpoints -->
+        <div class="card chart-box">
+            <h2>Top Requested Endpoints</h2>
+            <p>Most accessed server URLs</p>
+            <canvas id="endpointChart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Error Table -->
+    <div class="card">
+        <h2>❌ Error Requests (4xx / 5xx)</h2>
+
+        <table border="1" width="100%" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>IP Address</th>
+                    <th>Endpoint</th>
+                    <th>Status Code</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for err in result.error_details %}
+                <tr>
+                    <td>{{ err.ip }}</td>
+                    <td>{{ err.endpoint }}</td>
+                    <td>{{ err.status }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">No error requests detected</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Security Alerts -->
+    <div class="card">
+        <h2>🚨 Security Alerts</h2>
+        <div id="alerts"></div>
+    </div>
+
+    <!-- Actions -->
+    <div style="text-align:center;margin-top:20px;">
+        <a href="/download"><button>⬇ Download JSON Report</button></a>
+        &nbsp;&nbsp;
+        <a href="/"><button>🔁 Analyze Another File</button></a>
+    </div>
+
+</div>
+
+<script>
+/* ---------------- DARK MODE ---------------- */
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+
+/* ---------------- CHART INITIALIZATION ---------------- */
+const statusCtx = document.getElementById("statusChart").getContext("2d");
+const ipCtx = document.getElementById("ipChart").getContext("2d");
+const endpointCtx = document.getElementById("endpointChart").getContext("2d");
+
+const statusChart = new Chart(statusCtx, {
+    type: "bar",
+    data: {
+        labels: [],
+        datasets: [{
+            label: "Request Count",
+            data: [],
+            backgroundColor: ["#3498db", "#2ecc71", "#f39c12", "#e74c3c"]
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            x: { title: { display: true, text: "HTTP Status Code" } },
+            y: { title: { display: true, text: "Number of Requests" } }
+        }
+    }
+});
+
+const ipChart = new Chart(ipCtx, {
+    type: "pie",
+    data: {
+        labels: [],
+        datasets: [{
+            label: "Requests per IP",
+            data: [],
+            backgroundColor: ["#1abc9c", "#9b59b6", "#e67e22", "#34495e"]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+const endpointChart = new Chart(endpointCtx, {
+    type: "doughnut",
+    data: {
+        labels: [],
+        datasets: [{
+            label: "Hits per Endpoint",
+            data: [],
+            backgroundColor: ["#16a085", "#2980b9", "#c0392b", "#8e44ad"]
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+/* ---------------- AUTO REFRESH ---------------- */
+async function refreshCharts() {
+    try {
+        const response = await fetch("/api/latest");
+        const data = await response.json();
+
+        console.log("Live data:", data); // Debug output
+
+        // Status Codes
+        statusChart.data.labels = Object.keys(data.status_codes || {});
+        statusChart.data.datasets[0].data = Object.values(data.status_codes || {});
+        statusChart.update();
+
+        // Top IPs
+        ipChart.data.labels = Object.keys(data.top_ips || {});
+        ipChart.data.datasets[0].data = Object.values(data.top_ips || {});
+        ipChart.update();
+
+        // Endpoints
+        endpointChart.data.labels = Object.keys(data.top_endpoints || {});
+        endpointChart.data.datasets[0].data = Object.values(data.top_endpoints || {});
+        endpointChart.update();
+
+        // Security Alerts
+        const alerts = document.getElementById("alerts");
+        alerts.innerHTML = "";
+
+        if (data.suspicious_ips && Object.keys(data.suspicious_ips).length > 0) {
+            for (const [ip, count] of Object.entries(data.suspicious_ips)) {
+                alerts.innerHTML += `
+                    <p style="color:red">
+                        ⚠ <strong>${ip}</strong> → ${count} suspicious requests
+                    </p>`;
+            }
+        } else {
+            alerts.innerHTML = "<p style='color:green'>✅ No suspicious activity detected</p>";
+        }
+
+    } catch (error) {
+        console.error("Failed to refresh charts:", error);
+    }
+}
+
+// Initial load + refresh every 5 seconds
+refreshCharts();
+setInterval(refreshCharts, 5000);
+</script>
+
+</body>
+</html>

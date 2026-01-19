@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Server Log Analyzer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="toggle">
+        <button onclick="toggleDarkMode()">🌙 / ☀️</button>
+    </div>
+
+    <h1>🚀 Web Server Log Analyzer</h1>
+
+    <div class="card">
+        <p>
+            This application analyzes <strong>web server log files</strong> to help
+            administrators, developers, and security teams understand
+            server behavior, detect errors, and identify suspicious activity.
+        </p>
+
+        <form action="/analyze" method="post" enctype="multipart/form-data">
+            <input type="file" name="logfile" required>
+            <br><br>
+            <button type="submit">📊 Analyze Log File</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>📘 What are Web Server Logs?</h2>
+        <p>
+            Web server logs record every request sent to a server.
+            Each log entry typically contains:
+        </p>
+        <ul>
+            <li>Client IP address</li>
+            <li>Requested URL (endpoint)</li>
+            <li>HTTP response status code</li>
+            <li>Timestamp</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🐞 What is Debugging using Logs?</h2>
+        <p>
+            Debugging through logs helps identify:
+        </p>
+        <ul>
+            <li>Client errors (4xx)</li>
+            <li>Server failures (5xx)</li>
+            <li>Unexpected traffic patterns</li>
+            <li>Misconfigured endpoints</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🌐 Why IP Address Analysis?</h2>
+        <p>
+            IP addresses represent users or systems accessing the server.
+            Repeated requests from the same IP may indicate:
+        </p>
+        <ul>
+            <li>Brute-force attacks</li>
+            <li>Bot traffic</li>
+            <li>DDoS attempts</li>
+            <li>Suspicious scanning activity</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>🎯 Use Cases</h2>
+        <ul>
+            <li>DevOps monitoring</li>
+            <li>Cybersecurity analysis</li>
+            <li>Website performance debugging</li>
+            <li>Academic & hackathon demonstrations</li>
+        </ul>
+    </div>
+
+</div>
+
+<script>
+    function toggleDarkMode() {
+        document.body.classList.toggle("dark");
+    }
+</script>
+
+</body>
+</html>

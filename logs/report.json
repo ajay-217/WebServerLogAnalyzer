@@ -1,0 +1,160 @@
+{
+    "status_codes": {
+        "200": 22,
+        "404": 5,
+        "401": 5,
+        "403": 8,
+        "500": 3,
+        "502": 1,
+        "504": 1,
+        "503": 1
+    },
+    "top_ips": {
+        "203.0.113.99": 11,
+        "192.168.1.15": 6,
+        "198.51.100.45": 5,
+        "10.0.0.5": 4,
+        "172.16.0.9": 4
+    },
+    "top_endpoints": {
+        "/admin": 6,
+        "/products": 5,
+        "/login": 4,
+        "/api/orders": 3,
+        "/config": 3
+    },
+    "suspicious_ips": {
+        "10.0.0.5": 4,
+        "203.0.113.99": 11,
+        "192.168.1.15": 6,
+        "172.16.0.9": 4,
+        "198.51.100.45": 5
+    },
+    "error_details": [
+        {
+            "ip": "203.0.113.25",
+            "endpoint": "/products",
+            "status": 404
+        },
+        {
+            "ip": "203.0.113.25",
+            "endpoint": "/products",
+            "status": 404
+        },
+        {
+            "ip": "10.0.0.5",
+            "endpoint": "/api/login",
+            "status": 401
+        },
+        {
+            "ip": "10.0.0.5",
+            "endpoint": "/api/login",
+            "status": 401
+        },
+        {
+            "ip": "198.51.100.45",
+            "endpoint": "/admin",
+            "status": 403
+        },
+        {
+            "ip": "198.51.100.45",
+            "endpoint": "/admin",
+            "status": 403
+        },
+        {
+            "ip": "203.0.113.99",
+            "endpoint": "/checkout",
+            "status": 500
+        },
+        {
+            "ip": "203.0.113.99",
+            "endpoint": "/checkout",
+            "status": 502
+        },
+        {
+            "ip": "172.16.0.9",
+            "endpoint": "/api/orders",
+            "status": 504
+        },
+        {
+            "ip": "172.16.0.9",
+            "endpoint": "/api/payment",
+            "status": 503
+        },
+        {
+            "ip": "203.0.113.99",
+            "endpoint": "/admin",
+            "status": 403
+        },
+        {
+            "ip": "203.0.113.99",
+            "endpoint": "/admin",
+            "status": 403
+        },
+        {
+            "ip": "203.0.113.99",
+            "endpoint": "/admin",
+            "status": 403
+        },
+        {
+            "ip": "203.0.113.99",
+            "endpoint": "/admin",
+            "status": 403
+        },
+        {
+            "ip": "203.0.113.99",
+            "endpoint": "/login",
+            "status": 401
+        },
+        {
+            "ip": "203.0.113.99",
+            "endpoint": "/login",
+            "status": 401
+        },
+        {
+            "ip": "203.0.113.99",
+            "endpoint": "/login",
+            "status": 401
+        },
+        {
+            "ip": "198.51.100.45",
+            "endpoint": "/config",
+            "status": 404
+        },
+        {
+            "ip": "198.51.100.45",
+            "endpoint": "/config",
+            "status": 404
+        },
+        {
+            "ip": "198.51.100.45",
+            "endpoint": "/config",
+            "status": 404
+        },
+        {
+            "ip": "192.168.1.200",
+            "endpoint": "/api/data",
+            "status": 500
+        },
+        {
+            "ip": "192.168.1.200",
+            "endpoint": "/api/data",
+            "status": 500
+        },
+        {
+            "ip": "10.0.0.9",
+            "endpoint": "/../../etc/passwd",
+            "status": 403
+        },
+        {
+            "ip": "10.0.0.9",
+            "endpoint": "/../../etc/passwd",
+            "status": 403
+        }
+    ],
+    "summary": {
+        "total_lines": 46,
+        "error_lines": 24,
+        "success_rate": 47.83
+    }
+}
